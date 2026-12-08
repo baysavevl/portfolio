@@ -23,13 +23,8 @@ export const profileType = defineType({
       name: "descriptor",
       title: "Descriptor",
       type: "string",
-      initialValue: "The Mindful Builder",
-      validation: (rule) =>
-        rule.required().custom((value) =>
-          value === "The Mindful Builder"
-            ? true
-            : "Descriptor must remain The Mindful Builder"
-        )
+      initialValue: "Forward Deployed Engineer",
+      validation: (rule) => rule.required()
     }),
     defineField({
       name: "positioning",

@@ -30,7 +30,8 @@ export async function SiteHeader({currentLocale}: SiteHeaderProps) {
           className="site-identity"
         >
           <span>Vincent Luu</span>
-          <span>The Mindful Builder</span>
+          {/* Personal-brand signature rather than a job title. */}
+          <span>Building from the heart</span>
         </Link>
 
         <nav
@@ -49,6 +50,15 @@ export async function SiteHeader({currentLocale}: SiteHeaderProps) {
         </nav>
 
         <div className="site-header__actions">
+          {/* Primary CTA: always points at the home contact section so a recruiter
+              can reach out from any page. */}
+          <Link
+            href="/#contact"
+            locale={currentLocale}
+            className="site-header__cta"
+          >
+            {navigation("getInTouch")}
+          </Link>
           <LocaleSwitcher />
           <MobileMenu
             locale={currentLocale}

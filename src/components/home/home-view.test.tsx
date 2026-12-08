@@ -12,7 +12,7 @@ describe("HomeView", () => {
     expect(
       screen.getByRole("heading", {
         level: 1,
-        name: "I build products, teams, and ideas that compound."
+        name: "I turn ambiguous enterprise problems into AI systems that ship — and get used."
       })
     ).toBeVisible();
     expect(

@@ -117,7 +117,7 @@ export function WritingIndex({
         target={resolveLocaleSwitch({currentLocale: locale, section: "writing"})}
       />
       <header className="collection-intro">
-        <p className="collection-intro__eyebrow">The Mindful Builder / 01</p>
+        <p className="collection-intro__eyebrow">Vincent Luu / 01</p>
         <h1>{messages.writing.title}</h1>
         <p>{messages.writing.description}</p>
       </header>

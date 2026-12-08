@@ -8,3 +8,7 @@ artifacts/
 *.tsbuildinfo
 .env*
 !.env.example
+
+# Local scratch (not part of the app)
+output/
+portfolio/

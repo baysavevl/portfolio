@@ -115,7 +115,7 @@ export const profileSchema: z.ZodType<Profile> = z
   .object({
     locale: localeSchema,
     name: z.literal("Vincent Luu"),
-    descriptor: z.literal("The Mindful Builder"),
+    descriptor: nonEmptyStringSchema,
     positioning: nonEmptyStringSchema,
     introduction: nonEmptyStringSchema,
     heroInitialMode: z.enum(["operator", "observer", "split"]),

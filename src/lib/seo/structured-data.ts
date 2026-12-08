@@ -17,7 +17,7 @@ export function buildPersonJsonLd({
   profile,
   siteUrl
 }: {
-  profile: Profile;
+  profile: Pick<Profile, "name" | "locale" | "positioning">;
   siteUrl: string;
 }): JsonLdData {
   return {
@@ -42,7 +42,7 @@ export function buildWebsiteJsonLd({
   return {
     "@context": "https://schema.org",
     "@type": "WebSite",
-    name: "Vincent Luu — The Mindful Builder",
+    name: "Vincent Luu — Forward Deployed Engineer",
     url: absoluteUrl(`/${locale}`, siteUrl),
     description,
     inLanguage: locale
