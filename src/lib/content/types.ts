@@ -48,7 +48,7 @@ export interface Topic {
 export interface Profile {
   locale: Locale;
   name: "Vincent Luu";
-  descriptor: "The Mindful Builder";
+  descriptor: string;
   positioning: string;
   introduction: string;
   heroInitialMode: "operator" | "observer" | "split";

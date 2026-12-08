@@ -79,14 +79,14 @@ export function buildPageMetadata({
       title,
       description,
       url: canonical,
-      siteName: "Vincent Luu — The Mindful Builder",
+      siteName: "Vincent Luu — Forward Deployed Engineer",
       locale: openGraphLocale,
       images: [
         {
           url: socialImage,
           width: 1200,
           height: 630,
-          alt: `Vincent Luu — The Mindful Builder (${locale.toUpperCase()})`
+          alt: `Vincent Luu — Forward Deployed Engineer (${locale.toUpperCase()})`
         }
       ]
     },

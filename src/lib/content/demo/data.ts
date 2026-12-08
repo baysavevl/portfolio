@@ -126,10 +126,11 @@ export const demoProfiles: Record<Locale, Profile> = {
   en: {
     locale: "en",
     name: "Vincent Luu",
-    descriptor: "The Mindful Builder",
-    positioning: "I build products, teams, and ideas that compound.",
+    descriptor: "Forward Deployed Engineer",
+    positioning:
+      "I turn ambiguous enterprise problems into AI systems that ship — and get used.",
     introduction:
-      "Demonstration profile copy: a calm place for practical notes on building, leading, learning, and paying attention.",
+      "Lead engineer with 6+ years across distributed systems, partner integrations, and applied AI. I sit with the customer, find the workflow that hurts, and deploy a narrow system that is measurable, governed, and trusted in production.",
     heroInitialMode: "split",
     currentQuestions: [
       "How can a team move with urgency without manufacturing anxiety?",
@@ -157,11 +158,11 @@ export const demoProfiles: Record<Locale, Profile> = {
   vi: {
     locale: "vi",
     name: "Vincent Luu",
-    descriptor: "The Mindful Builder",
+    descriptor: "Forward Deployed Engineer",
     positioning:
-      "Tôi xây sản phẩm, đội ngũ và những ý tưởng tạo giá trị lâu dài.",
+      "Tôi biến những bài toán doanh nghiệp mơ hồ thành hệ thống AI chạy thật — và được dùng thật.",
     introduction:
-      "Nội dung hồ sơ minh hoạ: một không gian điềm tĩnh cho những ghi chép thực tế về kiến tạo, lãnh đạo, học hỏi và sự chú tâm.",
+      "Lead engineer với hơn 6 năm kinh nghiệm về hệ thống phân tán, tích hợp đối tác và AI ứng dụng. Tôi ngồi cùng khách hàng, tìm đúng quy trình đang đau, và triển khai một hệ thống đủ nhỏ để đo được, kiểm soát được và được tin dùng trong production.",
     heroInitialMode: "split",
     currentQuestions: [
       "Làm sao để đội ngũ tiến nhanh mà không tạo ra lo âu không cần thiết?",
@@ -630,25 +631,36 @@ export const demoSettings: Record<Locale, SiteSettings> = {
   en: {
     locale: "en",
     footerNote:
-      "Demonstration portfolio content. Personal history and contact details await Vincent's approval.",
-    socialLinks: [],
-    contactLinks: [],
+      "Forward Deployed Engineer — ambiguity in, deployed systems out. Ho Chi Minh City, Vietnam.",
+    // VERIFY: confirm these are the public contact points you want listed.
+    socialLinks: [
+      {label: "LinkedIn", href: "https://www.linkedin.com/in/vinhluulinked/"},
+      {label: "Résumé (PDF)", href: "/VinhLuu_Forward_Deploy_Engineer.pdf"}
+    ],
+    contactLinks: [
+      {label: "luuvinh8698@gmail.com", href: "mailto:luuvinh8698@gmail.com"}
+    ],
     seo: {
-      title: "Vincent Luu — The Mindful Builder",
+      title: "Vincent Luu — Forward Deployed Engineer",
       description:
-        "Writing and demonstration work on business, leadership, startups, technology, product, sport, and mindfulness."
+        "Forward Deployed Engineer turning ambiguous enterprise problems into production AI systems — distributed systems at scale, agents shipped with evals and guardrails."
     }
   },
   vi: {
     locale: "vi",
     footerNote:
-      "Nội dung portfolio minh hoạ. Lịch sử cá nhân và thông tin liên hệ đang chờ Vincent phê duyệt.",
-    socialLinks: [],
-    contactLinks: [],
+      "Forward Deployed Engineer — mơ hồ đầu vào, hệ thống chạy thật đầu ra. TP. Hồ Chí Minh, Việt Nam.",
+    socialLinks: [
+      {label: "LinkedIn", href: "https://www.linkedin.com/in/vinhluulinked/"},
+      {label: "CV (PDF)", href: "/VinhLuu_Forward_Deploy_Engineer.pdf"}
+    ],
+    contactLinks: [
+      {label: "luuvinh8698@gmail.com", href: "mailto:luuvinh8698@gmail.com"}
+    ],
     seo: {
-      title: "Vincent Luu — The Mindful Builder",
+      title: "Vincent Luu — Forward Deployed Engineer",
       description:
-        "Bài viết và dự án minh hoạ về kinh doanh, lãnh đạo, khởi nghiệp, công nghệ, sản phẩm, thể thao và chánh niệm."
+        "Forward Deployed Engineer biến những bài toán doanh nghiệp mơ hồ thành hệ thống AI chạy thật — hệ thống phân tán quy mô lớn, agent triển khai kèm evals và guardrail."
     }
   }
 };

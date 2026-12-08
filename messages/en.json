@@ -6,7 +6,8 @@
     "about": "About",
     "resume": "Résumé",
     "menu": "Open navigation",
-    "closeMenu": "Close navigation"
+    "closeMenu": "Close navigation",
+    "getInTouch": "Get in touch"
   },
   "hero": {
     "operator": "Operator",
@@ -96,7 +97,7 @@
     "work": "Browse Work"
   },
   "footer": {
-    "brandLine": "Vincent Luu — The Mindful Builder"
+    "brandLine": "Vincent Luu — Forward Deployed Engineer"
   },
   "accessibility": {
     "skipToContent": "Skip to main content",

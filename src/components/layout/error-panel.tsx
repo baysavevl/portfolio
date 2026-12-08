@@ -31,7 +31,7 @@ export function ErrorPanel({
       </div>
 
       <div className="error-panel__body">
-        <p className="error-panel__eyebrow">Vincent Luu / The Mindful Builder</p>
+        <p className="error-panel__eyebrow">Vincent Luu / Forward Deployed Engineer</p>
         <h1 id="error-panel-title">{title}</h1>
         <p>{description}</p>
 

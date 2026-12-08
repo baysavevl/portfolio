@@ -40,7 +40,7 @@ export function WorkIndex({
         target={resolveLocaleSwitch({currentLocale: locale, section: "work"})}
       />
       <header className="collection-intro">
-        <p className="collection-intro__eyebrow">The Mindful Builder / 02</p>
+        <p className="collection-intro__eyebrow">Vincent Luu / 02</p>
         <h1>{messages.work.title}</h1>
         <p>{messages.work.description}</p>
       </header>
