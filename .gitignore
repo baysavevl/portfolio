@@ -12,3 +12,4 @@ artifacts/
 # Local scratch (not part of the app)
 output/
 portfolio/
+.vercel
