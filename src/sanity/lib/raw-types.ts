@@ -64,6 +64,12 @@ export interface RawPost {
   seo: RawSeo;
 }
 
+export interface RawProjectMetric {
+  label: string;
+  value: string;
+  caveat?: string | null;
+}
+
 export interface RawProject {
   _id: string;
   language: string;
@@ -75,8 +81,11 @@ export interface RawProject {
   context: string;
   role: string;
   decisions: string[];
+  constraints: string[];
   outcome: string;
+  metrics?: RawProjectMetric[] | null;
   reflection: string;
+  handoff: string;
   media?: RawImage[] | null;
   links?: RawLink[] | null;
   dateRange?: string;

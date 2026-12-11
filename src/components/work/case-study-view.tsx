@@ -22,15 +22,45 @@ export function CaseStudyView({
 }: CaseStudyViewProps) {
   const messages = locale === "vi" ? viMessages : enMessages;
   const topicLabels = new Map(topics.map((topic) => [topic.key, topic.label]));
-  const sections = [
-    {key: "context", label: messages.work.context, content: project.context},
-    {key: "role", label: messages.work.role, content: project.role},
-    {key: "outcome", label: messages.work.outcome, content: project.outcome},
+
+  type Section =
+    | {kind: "prose"; key: string; label: string; content: string}
+    | {kind: "list"; key: string; label: string; items: string[]}
+    | {
+        kind: "metrics";
+        key: string;
+        label: string;
+        items: Project["metrics"];
+      };
+
+  const sections: Section[] = [
+    {kind: "prose", key: "context", label: messages.work.context, content: project.context},
+    {kind: "prose", key: "role", label: messages.work.role, content: project.role},
+    {kind: "list", key: "decisions", label: messages.work.decisions, items: project.decisions},
     {
+      kind: "list",
+      key: "constraints",
+      label: messages.work.constraints,
+      items: project.constraints
+    },
+    {kind: "prose", key: "outcome", label: messages.work.outcome, content: project.outcome},
+    ...(project.metrics.length > 0
+      ? [
+          {
+            kind: "metrics" as const,
+            key: "metrics",
+            label: messages.work.metrics,
+            items: project.metrics
+          }
+        ]
+      : []),
+    {
+      kind: "prose",
       key: "reflection",
       label: messages.work.reflection,
       content: project.reflection
-    }
+    },
+    {kind: "prose", key: "handoff", label: messages.work.handoff, content: project.handoff}
   ];
 
   return (
@@ -53,29 +83,39 @@ export function CaseStudyView({
       </header>
 
       <div className="case-study-sections">
-        {sections.slice(0, 2).map((section, index) => (
+        {sections.map((section, index) => (
           <section key={section.key} className="case-study-section">
             <p aria-hidden="true">{String(index + 1).padStart(2, "0")}</p>
             <h2>{section.label}</h2>
-            <div className="reading-measure">{section.content}</div>
-          </section>
-        ))}
-
-        <section className="case-study-section">
-          <p aria-hidden="true">03</p>
-          <h2>{messages.work.decisions}</h2>
-          <ol className="case-study-decisions reading-measure">
-            {project.decisions.map((decision) => (
-              <li key={decision}>{decision}</li>
-            ))}
-          </ol>
-        </section>
-
-        {sections.slice(2).map((section, index) => (
-          <section key={section.key} className="case-study-section">
-            <p aria-hidden="true">{String(index + 4).padStart(2, "0")}</p>
-            <h2>{section.label}</h2>
-            <div className="reading-measure">{section.content}</div>
+            {section.kind === "prose" ? (
+              <div className="reading-measure">{section.content}</div>
+            ) : null}
+            {section.kind === "list" ? (
+              <ol className="case-study-decisions reading-measure">
+                {section.items.map((item) => (
+                  <li key={item}>{item}</li>
+                ))}
+              </ol>
+            ) : null}
+            {section.kind === "metrics" ? (
+              <dl className="case-study-metrics">
+                {section.items.map((metric) => (
+                  <div key={metric.label} className="case-study-metric">
+                    <dt>{metric.value}</dt>
+                    <dd>
+                      <span className="case-study-metric__label">
+                        {metric.label}
+                      </span>
+                      {metric.caveat ? (
+                        <span className="case-study-metric__caveat">
+                          {metric.caveat}
+                        </span>
+                      ) : null}
+                    </dd>
+                  </div>
+                ))}
+              </dl>
+            ) : null}
           </section>
         ))}
       </div>

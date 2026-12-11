@@ -69,6 +69,20 @@ export const projectType = defineType({
       validation: (rule) => rule.required().min(1)
     }),
     defineField({
+      name: "constraints",
+      title: "Constraints",
+      description:
+        "The real-world limits you worked under (data access, security, team skills, time). The strongest forward-deployed signal.",
+      type: "array",
+      of: [
+        defineArrayMember({
+          type: "string",
+          validation: (rule) => rule.required().min(1)
+        })
+      ],
+      validation: (rule) => rule.required().min(1)
+    }),
+    defineField({
       name: "outcome",
       title: "Outcome",
       type: "text",
@@ -76,8 +90,52 @@ export const projectType = defineType({
       validation: (rule) => rule.required().min(1)
     }),
     defineField({
+      name: "metrics",
+      title: "Measured results",
+      description:
+        "Scannable outcomes. Keep each honest — a short caveat on what was measured earns more trust than a round number.",
+      type: "array",
+      of: [
+        defineArrayMember({
+          type: "object",
+          name: "metric",
+          fields: [
+            defineField({
+              name: "label",
+              title: "Label",
+              type: "string",
+              validation: (rule) => rule.required().min(1)
+            }),
+            defineField({
+              name: "value",
+              title: "Value",
+              type: "string",
+              validation: (rule) => rule.required().min(1)
+            }),
+            defineField({
+              name: "caveat",
+              title: "Caveat",
+              type: "string"
+            })
+          ],
+          preview: {
+            select: {title: "value", subtitle: "label"}
+          }
+        })
+      ]
+    }),
+    defineField({
       name: "reflection",
       title: "Reflection",
+      type: "text",
+      rows: 4,
+      validation: (rule) => rule.required().min(1)
+    }),
+    defineField({
+      name: "handoff",
+      title: "Handoff",
+      description:
+        "What happened after you left — adoption, who owns it now, whether it stuck. Almost no portfolio shows this.",
       type: "text",
       rows: 4,
       validation: (rule) => rule.required().min(1)

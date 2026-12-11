@@ -1425,6 +1425,45 @@ main {
   padding-left: 0.35rem;
 }
 
+.case-study-metrics {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
+  gap: 1.5rem 2rem;
+  margin: 0;
+}
+
+.case-study-metric {
+  display: grid;
+  gap: 0.4rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--ink);
+}
+
+.case-study-metric dt {
+  margin: 0;
+  font-size: clamp(1.9rem, 4vw, 2.8rem);
+  font-weight: 550;
+  letter-spacing: -0.04em;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+
+.case-study-metric dd {
+  display: grid;
+  gap: 0.3rem;
+  margin: 0;
+}
+
+.case-study-metric__label {
+  font-size: 0.95rem;
+}
+
+.case-study-metric__caveat {
+  color: var(--muted-ink);
+  font-size: 0.78rem;
+  line-height: 1.4;
+}
+
 .about-header {
   display: grid;
   gap: 1.1rem;

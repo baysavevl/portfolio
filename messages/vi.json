@@ -50,8 +50,11 @@
     "context": "Bối cảnh",
     "role": "Vai trò",
     "decisions": "Quyết định chính",
+    "constraints": "Ràng buộc",
     "outcome": "Kết quả",
+    "metrics": "Kết quả đo được",
     "reflection": "Suy ngẫm",
+    "handoff": "Bàn giao",
     "back": "Quay lại Công việc",
     "empty": "Case study sẽ xuất hiện tại đây khi thông tin đã sẵn sàng để chia sẻ.",
     "writingLink": "Xem Bài viết"

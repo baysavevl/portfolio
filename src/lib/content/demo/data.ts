@@ -500,10 +500,28 @@ export const demoProjects: Project[] = [
       "Keep the journal useful during active work instead of turning it into a reporting archive.",
       "Separate what was known at decision time from what became clear later."
     ],
+    constraints: [
+      "Demonstration constraint: no dedicated tooling budget, so the format had to live in the team's existing docs.",
+      "Demonstration constraint: adoption had to survive without a mandate — people could opt out at any time."
+    ],
     outcome:
       "Demonstration outcome: the concept shows how a team could discuss choices with more context; it is not a claim about Vincent's professional results.",
+    metrics: [
+      {
+        label: "Decisions captured per month",
+        value: "~8",
+        caveat: "Illustrative figure for a hypothetical 6-person team, not a measured result."
+      },
+      {
+        label: "Revisit rate",
+        value: "~60%",
+        caveat: "Demonstration estimate of entries actually reviewed on their revisit date."
+      }
+    ],
     reflection:
       "Demonstration reflection: a decision record earns trust when revisiting it changes future practice, not merely when it is complete.",
+    handoff:
+      "Demonstration handoff: ownership would move to the team lead, with the template living in the shared workspace so it outlasts any single contributor.",
     seo: {
       title: "Decision journal — Demonstration case study",
       description:
@@ -530,10 +548,28 @@ export const demoProjects: Project[] = [
       "Giữ nhật ký hữu ích trong lúc làm việc thay vì biến nó thành kho báo cáo.",
       "Tách điều đã biết tại thời điểm quyết định khỏi điều chỉ sáng tỏ về sau."
     ],
+    constraints: [
+      "Ràng buộc minh hoạ: không có ngân sách công cụ riêng, nên định dạng phải nằm trong tài liệu sẵn có của đội.",
+      "Ràng buộc minh hoạ: việc áp dụng phải tồn tại mà không cần mệnh lệnh — mọi người có thể ngừng dùng bất cứ lúc nào."
+    ],
     outcome:
       "Kết quả minh hoạ: ý tưởng cho thấy một đội ngũ có thể thảo luận lựa chọn với nhiều ngữ cảnh hơn; đây không phải tuyên bố về kết quả nghề nghiệp của Vincent.",
+    metrics: [
+      {
+        label: "Quyết định ghi lại mỗi tháng",
+        value: "~8",
+        caveat: "Con số minh hoạ cho một đội giả định 6 người, không phải kết quả đo được."
+      },
+      {
+        label: "Tỷ lệ xem lại",
+        value: "~60%",
+        caveat: "Ước lượng minh hoạ số mục thực sự được xem lại đúng hạn."
+      }
+    ],
     reflection:
       "Suy ngẫm minh hoạ: một bản ghi quyết định chỉ tạo niềm tin khi việc xem lại nó thay đổi cách làm trong tương lai.",
+    handoff:
+      "Bàn giao minh hoạ: quyền sở hữu sẽ chuyển cho trưởng nhóm, với mẫu nằm trong không gian làm việc chung để tồn tại lâu hơn bất kỳ cá nhân nào.",
     seo: {
       title: "Nhật ký quyết định — Case study minh hoạ",
       description:
@@ -560,10 +596,28 @@ export const demoProjects: Project[] = [
       "Assign one clear owner to each response path.",
       "Protect a short recovery window after the initial operating period."
     ],
+    constraints: [
+      "Demonstration constraint: the team spanned three time zones, so decisions could not wait for everyone in one room.",
+      "Demonstration constraint: the rollout shared infrastructure with live customers, so blast radius had to stay small."
+    ],
     outcome:
       "Demonstration outcome: the framework illustrates a launch that can respond without constant alarm; it reports no real business result.",
+    metrics: [
+      {
+        label: "Launch-day incidents",
+        value: "0 critical",
+        caveat: "Illustrative target for the demonstration scenario, not an observed outcome."
+      },
+      {
+        label: "Time to first rollback decision",
+        value: "< 15 min",
+        caveat: "Hypothetical design goal of the response plan, not a measured figure."
+      }
+    ],
     reflection:
       "Demonstration reflection: calm is not low ambition. It is enough shared context to act without avoidable noise.",
+    handoff:
+      "Demonstration handoff: the launch frame would become the team's reusable runbook, owned by the on-call rotation rather than its original author.",
     seo: {
       title: "Calm launch — Demonstration case study",
       description:
@@ -590,10 +644,28 @@ export const demoProjects: Project[] = [
       "Giao một người chịu trách nhiệm rõ ràng cho từng hướng phản hồi.",
       "Bảo vệ một khoảng hồi phục ngắn sau giai đoạn vận hành ban đầu."
     ],
+    constraints: [
+      "Ràng buộc minh hoạ: đội trải trên ba múi giờ, nên quyết định không thể chờ tất cả cùng một phòng.",
+      "Ràng buộc minh hoạ: đợt triển khai dùng chung hạ tầng với khách hàng thật, nên phạm vi ảnh hưởng phải giữ nhỏ."
+    ],
     outcome:
       "Kết quả minh hoạ: khung này mô tả cách phản hồi mà không liên tục báo động; nó không đại diện cho kết quả kinh doanh thực tế.",
+    metrics: [
+      {
+        label: "Sự cố ngày ra mắt",
+        value: "0 nghiêm trọng",
+        caveat: "Mục tiêu minh hoạ cho kịch bản giả định, không phải kết quả quan sát được."
+      },
+      {
+        label: "Thời gian tới quyết định rollback đầu tiên",
+        value: "< 15 phút",
+        caveat: "Mục tiêu thiết kế giả định của kế hoạch phản hồi, không phải số đo thực."
+      }
+    ],
     reflection:
       "Suy ngẫm minh hoạ: bình tĩnh không phải là ít tham vọng. Đó là có đủ ngữ cảnh chung để hành động mà không tạo thêm nhiễu.",
+    handoff:
+      "Bàn giao minh hoạ: khung ra mắt sẽ trở thành runbook tái sử dụng của đội, do nhóm trực vận hành sở hữu thay vì người tạo ra ban đầu.",
     seo: {
       title: "Ra mắt trong bình tĩnh — Case study minh hoạ",
       description:
