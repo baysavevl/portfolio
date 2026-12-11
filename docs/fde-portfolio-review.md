@@ -121,6 +121,56 @@ The schema, page layout, and tests are ready. It only needs real content.
 
 ---
 
+## Recruiter-view additions (how to actually impress)
+
+The review above fixes a builder's checklist. This section looks at the page the
+way a recruiter or hiring manager does: a 6-second scan, a silent yes/no, and —
+for an FDE specifically — one question the review never answers:
+**can this person run a customer call?** Communication *is* the FDE job, and your
+portfolio is the first live demo of it.
+
+> **Positioning rule (home vs `/work/fde`).** The landing page stays general and
+> human — a tech person who solves problems mindfully, connects the dots, and
+> creates value. It must *not* read as an FDE sales pitch. The FDE-specific
+> value prop, role statement, and case studies live at **`/work/fde`**, linked
+> from the homepage. So every "lead with FDE" item below (and #6–#8, #10 above)
+> targets `/work/fde`; the home hero leads with the broad problem-solver identity
+> and routes recruiters *to* the FDE page.
+
+### The two things that actually move a decision
+
+1. **Proof you can face a customer.** The whole review proves you can build. None
+   of it proves you can explain, scope, and earn trust in a room — the exact
+   thing an FDE is hired for. Fix this and you leapfrog portfolios with more code.
+2. **The site is a graded work sample.** For an AI-native FDE, a fast, polished,
+   open-sourced site that *does* something is worth more than any claim printed on
+   it. Make the medium the message.
+
+### New, ranked by impact ÷ effort
+
+| # | Add | Why a recruiter cares | Effort |
+|---|-----|-----------------------|--------|
+| A | **One 60–90s Loom walkthrough** of a project — you, talking, screen-sharing the build and the tradeoff. | Proves client-facing communication and English fluency in one artifact. This is the single highest-signal thing a VN-based candidate can add for an international FDE role. | Low |
+| B | **One live, embedded working demo on the page** (not a link) — e.g. an "ask my portfolio" RAG box or a tiny AI tool. | On-brand for the AI-native redesign; a thing that *runs* beats ten screenshots. The medium proves the skill. | Med |
+| C | **Two scan tests, two pages.** *Home* above-fold: name · the "solve problems mindfully / connect dots / create value" line · "available Feb 2027" · email/LinkedIn/PDF + a clear route to `/work/fde`. *`/work/fde`* above-fold: the one-line FDE value prop · proof · contact. | Recruiters decide in ~6s on each page. Home must earn the click; `/work/fde` must close. Sharpens #7/#10/#11/#23 without turning the homepage into a résumé. | Low |
+| D | **Speak the buyer's language**: reframe each metric as money / time / risk, not tech. "Cut onboarding 40h→6h = ~$X/quarter." | Hiring managers forward business outcomes, not architecture. Reframes #2 so numbers land with non-engineers. | Low |
+| E | **Objection-pre-empt FAQ** (3–4 lines): availability, remote/timezone, relocation/visa, client-call language. | These are silent disqualifiers. Answering them up front removes the reasons a recruiter passes without replying. | Low |
+| F | **"My portfolio is my code sample."** Link the repo from the hero + publish the real Lighthouse/CWV score. | Lets a skeptical engineer read your actual code and see the site is genuinely fast — turning #16+#22 into active proof instead of a claim. | Low |
+| G | **Name-search hygiene**: a real OG share image, a photo, and a LinkedIn that matches the site word-for-word. | The first thing a recruiter does is Google you and open the link in Slack. A broken/absent OG card or mismatched LinkedIn reads as careless. | Low |
+| H | **Ship one real case today, labelled honestly** — momentum over a perfect empty shell. Keep remaining demos explicitly tagged "capability demo," not disguised as real. | Honest labelling + one real artifact beats a site that silently pretends. Recruiters forgive "in progress"; they don't forgive feeling misled. | Med |
+| I | **Tie the Operator/Observer silhouette to a real capability**, not just a vibe. One line linking the visual to how you actually work. | Gives them one concrete thing to remember you by in a stack of 40 tabs. Turns design into recall. | Low |
+
+### If you only do three things this week
+
+1. **A (Loom)** — the one artifact no other local candidate will have.
+2. **C (above-fold scan)** — makes the first 6 seconds work for you.
+3. **H (one real case)** — converts the biggest trust hole into proof.
+
+Everything else compounds, but these three change the first impression and the
+one question the current review leaves unanswered.
+
+---
+
 ## Cleanup note
 
 A stray gitignored clone at `./portfolio/` (`github.com/baysavevl/portfolio`)
