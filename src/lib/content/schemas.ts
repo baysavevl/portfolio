@@ -102,12 +102,23 @@ export const projectSummarySchema = z
   })
   .strict() satisfies z.ZodType<ProjectSummary>;
 
+const projectMetricSchema = z
+  .object({
+    label: nonEmptyStringSchema,
+    value: nonEmptyStringSchema,
+    caveat: nonEmptyStringSchema.nullable()
+  })
+  .strict();
+
 export const projectSchema: z.ZodType<Project> = projectSummarySchema.extend({
   context: nonEmptyStringSchema,
   role: nonEmptyStringSchema,
   decisions: z.array(nonEmptyStringSchema).min(1),
+  constraints: z.array(nonEmptyStringSchema).min(1),
   outcome: nonEmptyStringSchema,
+  metrics: z.array(projectMetricSchema),
   reflection: nonEmptyStringSchema,
+  handoff: nonEmptyStringSchema,
   seo: seoFieldsSchema
 });
 

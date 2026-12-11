@@ -50,8 +50,11 @@
     "context": "Context",
     "role": "Role",
     "decisions": "Key decisions",
+    "constraints": "Constraints",
     "outcome": "Outcome",
+    "metrics": "Measured results",
     "reflection": "Reflection",
+    "handoff": "Handoff",
     "back": "Back to Work",
     "empty": "Case studies will appear here once their details are ready to share.",
     "writingLink": "Browse Writing instead"

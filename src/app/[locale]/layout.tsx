@@ -7,6 +7,8 @@ import {SiteFooter} from "@/components/layout/site-footer";
 import {SiteHeader} from "@/components/layout/site-header";
 import {SkipLink} from "@/components/layout/skip-link";
 import {LocaleSwitchProvider} from "@/components/layout/locale-switch-context";
+import {SiteTracker} from "@/components/analytics/site-tracker";
+import {ChatWidget} from "@/components/chat/chat-widget";
 import {getLocalePath, locales, type Locale} from "@/i18n/locale";
 import {routing} from "@/i18n/routing";
 import {getContentRepository} from "@/lib/content";
@@ -59,6 +61,8 @@ export default async function LocaleRootLayout({
             <SiteHeader currentLocale={locale} />
             <main id="main-content">{children}</main>
             <SiteFooter locale={locale} settings={settings} />
+            <ChatWidget locale={locale} />
+            <SiteTracker />
           </LocaleSwitchProvider>
         </NextIntlClientProvider>
       </body>

@@ -4,7 +4,6 @@ import {notFound} from "next/navigation";
 import {setRequestLocale} from "next-intl/server";
 import enMessages from "../../../../messages/en.json";
 import viMessages from "../../../../messages/vi.json";
-import {WorkDeepDive} from "@/components/landing/work-deep-dive";
 import {WorkIndex} from "@/components/work/work-index";
 import {getLocalePath, type Locale} from "@/i18n/locale";
 import {routing} from "@/i18n/routing";
@@ -70,8 +69,7 @@ export default async function WorkPage({
 
   return (
     <>
-      {/* The forward-deployed deep dive moved off the personal home page. */}
-      <WorkDeepDive locale={locale} />
+      {/* The forward-deployed deep dive now lives at /work/fde. */}
       <WorkIndex
         locale={locale}
         projects={projects}

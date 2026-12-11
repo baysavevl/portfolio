@@ -87,12 +87,21 @@ export interface ProjectSummary {
   isDemo: boolean;
 }
 
+export interface ProjectMetric {
+  label: string;
+  value: string;
+  caveat: string | null;
+}
+
 export interface Project extends ProjectSummary {
   context: string;
   role: string;
   decisions: string[];
+  constraints: string[];
   outcome: string;
+  metrics: ProjectMetric[];
   reflection: string;
+  handoff: string;
   seo: SeoFields;
 }
 

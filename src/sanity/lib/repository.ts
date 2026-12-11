@@ -1,5 +1,6 @@
 import type {Locale} from "@/i18n/locale";
 import type {ContentRepository} from "@/lib/content/repository";
+import type {ProjectSummary} from "@/lib/content/types";
 import {
   homeTags,
   localizedTags,
@@ -190,11 +191,30 @@ export function createSanityContentRepository(
         {locale},
         translatedContentTags("project", locale)
       );
-      return requireList<RawProject>(raw, "project")
-        .map(mapProjectSummary)
-        .map((project) =>
-          requireEntryLocale(project, locale, "project")
-        );
+      const summaries: ProjectSummary[] = [];
+      for (const rawProject of requireList<RawProject>(raw, "project")) {
+        try {
+          summaries.push(
+            requireEntryLocale(
+              mapProjectSummary(rawProject),
+              locale,
+              "project"
+            )
+          );
+        } catch (error) {
+          // A single malformed or incomplete CMS document (e.g. stale demo
+          // content missing newly-required case-study fields) must not break
+          // the whole public build (sitemap, work index). Skip it loudly so
+          // it is visible in logs but the rest of the site still renders.
+          console.warn(
+            `[content] Skipping unmappable project ${
+              (rawProject as {_id?: string} | null)?._id ?? "unknown"
+            }: ${error instanceof Error ? error.message : String(error)}`
+          );
+        }
+      }
+
+      return summaries;
     },
 
     async getProject(locale, slug) {

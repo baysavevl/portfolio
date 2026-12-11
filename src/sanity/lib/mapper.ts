@@ -119,6 +119,20 @@ function mappedArray(
   return Array.isArray(value) ? value.map(mapItem) : value;
 }
 
+function mapProjectMetrics(value: unknown): unknown {
+  return Array.isArray(value)
+    ? value.map((rawMetric) => {
+        const metric = asRecord(rawMetric);
+        return {
+          label: cleanString(metric.label),
+          value: cleanString(metric.value),
+          caveat:
+            metric.caveat == null ? null : cleanString(metric.caveat)
+        };
+      })
+    : [];
+}
+
 function mapPortableText(value: unknown): unknown {
   return mappedArray(value, (rawBlock) => {
     const block = asRecord(rawBlock);
@@ -237,8 +251,11 @@ export function mapProject(raw: unknown): Project {
     context: project.context,
     role: project.role,
     decisions: project.decisions,
+    constraints: project.constraints,
     outcome: project.outcome,
+    metrics: mapProjectMetrics(project.metrics),
     reflection: project.reflection,
+    handoff: project.handoff,
     seo: mapSeo(project.seo)
   };
 
@@ -505,8 +522,15 @@ export function mapSearchEntries(raw: unknown, locale: Locale): SearchEntry[] {
           project.context,
           project.role,
           ...project.decisions,
+          ...project.constraints,
           project.outcome,
-          project.reflection
+          ...project.metrics.flatMap((metric) =>
+            [metric.label, metric.value, metric.caveat].filter(
+              (part): part is string => typeof part === "string"
+            )
+          ),
+          project.reflection,
+          project.handoff
         ].join(" "),
         isDemo: project.isDemo
       },

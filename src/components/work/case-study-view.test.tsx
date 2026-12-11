@@ -36,8 +36,11 @@ describe("CaseStudyView", () => {
       "Bối cảnh",
       "Vai trò",
       "Quyết định chính",
+      "Ràng buộc",
       "Kết quả",
-      "Suy ngẫm"
+      "Kết quả đo được",
+      "Suy ngẫm",
+      "Bàn giao"
     ]) {
       expect(screen.getByRole("heading", {name: heading})).toBeInTheDocument();
     }

@@ -9,14 +9,14 @@
 @import "tailwindcss";
 
 :root {
-  color-scheme: dark;
-  /* Editorial sub-pages now share the Field Ops dark base (see --fo-* below). */
-  --chalk: #0a0e22;
-  --ink: #eef3f8;
-  --field-blue: #6e9bff;
-  --quiet-sage: #182446;
-  --graphite: #2c3a63;
-  --muted-ink: #8a97b4;
+  color-scheme: light;
+  /* Editorial sub-pages share the light paper base (see --fo-* below). */
+  --chalk: #f4f6fb; /* paper page ground */
+  --ink: #171b2e; /* deep indigo-ink text */
+  --field-blue: #3a46d8; /* indigo accent */
+  --quiet-sage: #eef1f8; /* soft raised surface */
+  --graphite: #e2e6f1; /* light divider surface */
+  --muted-ink: #646c88; /* meta / secondary */
   --font-interface: "Be Vietnam Pro", sans-serif;
   --font-reading: "Literata Variable", serif;
   --font-mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", monospace;
@@ -24,33 +24,33 @@
   --reading-max: 70ch;
   --page-gutter: clamp(1.25rem, 4vw, 4rem);
   --section-space: clamp(4.5rem, 10vw, 9rem);
-  --hairline: rgba(236, 241, 246, 0.14);
+  --hairline: rgba(23, 27, 46, 0.12);
 
-  /* ── AI-native dark tokens (lifted indigo base + iridescent accents) ── */
-  --fo-base: #0a0e22; /* deep indigo-navy page base */
-  --fo-surface: #10152f; /* raised section */
-  --fo-panel: #151c37; /* console / card panel */
-  --fo-panel-2: #1c2547; /* nested panel */
-  --fo-line: rgba(224, 232, 255, 0.12); /* hairline on dark */
-  --fo-line-strong: rgba(224, 232, 255, 0.2);
-  --fo-text: #f1f5fb; /* primary text */
-  --fo-dim: #b7c3d8; /* body text */
-  --fo-muted: #8a97b4; /* labels / meta */
-  --fo-signal: #6e9bff; /* brightened azure — primary accent */
-  --fo-signal-soft: rgba(110, 155, 255, 0.16);
-  --fo-live: #ffc24d; /* amber — live / operational */
-  --fo-ok: #57e3b2; /* mint — verified / safe */
-  --fo-warn: #ff9f5a; /* soft orange — transferable */
+  /* ── Light "Paper + indigo" tokens ── */
+  --fo-base: #f4f6fb; /* paper page base */
+  --fo-surface: #eef1f8; /* raised section */
+  --fo-panel: #ffffff; /* card / panel */
+  --fo-panel-2: #f1f3fa; /* nested panel */
+  --fo-line: rgba(23, 27, 46, 0.1); /* hairline on paper */
+  --fo-line-strong: rgba(23, 27, 46, 0.16);
+  --fo-text: #171b2e; /* primary text */
+  --fo-dim: #3c435c; /* body text */
+  --fo-muted: #646c88; /* labels / meta */
+  --fo-signal: #3a46d8; /* indigo — primary accent */
+  --fo-signal-soft: rgba(58, 70, 216, 0.1);
+  --fo-live: #c7821f; /* amber — live / operational */
+  --fo-ok: #1f9d72; /* green — verified / safe */
+  --fo-warn: #cf6f33; /* orange — transferable */
 
-  /* Iridescent AI accent: violet → blue → cyan. Used on the signature,
-     primary CTAs, big numbers, icon borders and ambient aurora glows. */
-  --ai-violet: #9a8bff;
-  --ai-blue: #5f93ff;
-  --ai-cyan: #3fe0d0;
+  /* Restrained indigo accent gradient (indigo → blue). Used on the signature,
+     primary CTAs and a few deliberate highlights — not as decoration. */
+  --ai-violet: #5b4be6;
+  --ai-blue: #3a46d8;
+  --ai-cyan: #4f74ff;
   --ai-gradient: linear-gradient(
     110deg,
     var(--ai-violet) 0%,
-    var(--ai-blue) 48%,
+    var(--ai-blue) 50%,
     var(--ai-cyan) 100%
   );
 }
@@ -80,22 +80,12 @@ body {
   min-width: 20rem;
   min-height: 100vh;
   margin: 0;
-  /* Ambient AI aurora: soft violet / cyan / blue washes over the indigo base. */
+  /* One faint indigo glow over the paper ground — a whisper, not a wash. */
   background:
     radial-gradient(
-      1100px 720px at 8% -6%,
-      rgba(154, 139, 255, 0.2),
-      transparent 60%
-    ),
-    radial-gradient(
-      1000px 820px at 102% 4%,
-      rgba(63, 224, 208, 0.13),
-      transparent 55%
-    ),
-    radial-gradient(
-      1000px 900px at 50% 118%,
-      rgba(95, 147, 255, 0.14),
-      transparent 60%
+      900px 620px at 12% -10%,
+      rgba(58, 70, 216, 0.06),
+      transparent 62%
     ),
     var(--chalk);
   background-attachment: fixed;
@@ -1425,6 +1415,45 @@ main {
   padding-left: 0.35rem;
 }
 
+.case-study-metrics {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
+  gap: 1.5rem 2rem;
+  margin: 0;
+}
+
+.case-study-metric {
+  display: grid;
+  gap: 0.4rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--ink);
+}
+
+.case-study-metric dt {
+  margin: 0;
+  font-size: clamp(1.9rem, 4vw, 2.8rem);
+  font-weight: 550;
+  letter-spacing: -0.04em;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+
+.case-study-metric dd {
+  display: grid;
+  gap: 0.3rem;
+  margin: 0;
+}
+
+.case-study-metric__label {
+  font-size: 0.95rem;
+}
+
+.case-study-metric__caveat {
+  color: var(--muted-ink);
+  font-size: 0.78rem;
+  line-height: 1.4;
+}
+
 .about-header {
   display: grid;
   gap: 1.1rem;
@@ -2090,8 +2119,8 @@ main {
 .lp-btn--primary {
   background-color: var(--fo-signal);
   background-image: var(--ai-gradient);
-  color: #080c1c;
-  box-shadow: 0 10px 30px -14px rgba(110, 139, 255, 0.85);
+  color: #ffffff;
+  box-shadow: 0 10px 30px -14px rgba(58, 70, 216, 0.5);
 }
 
 .lp-btn--primary:hover {
@@ -2969,12 +2998,36 @@ main {
   justify-items: center;
   gap: 0.85rem;
   width: 100%;
-  max-width: 22rem;
+  max-width: 14rem;
   margin: 0;
+}
+
+/* Positioned, 3D stage: holds the halo + frame and does the idle float. */
+.lp-portrait__stage {
+  position: relative;
+  width: 100%;
+  perspective: 1100px;
+  animation: lp-portrait-float 9s ease-in-out infinite;
+}
+
+/* Breathing aurora halo behind the frame, built from the brand gradient. */
+.lp-portrait__aura {
+  position: absolute;
+  inset: -12%;
+  z-index: 0;
+  border-radius: 24px;
+  background:
+    radial-gradient(60% 55% at 32% 26%, rgba(91, 75, 230, 0.26), transparent 70%),
+    radial-gradient(55% 55% at 76% 74%, rgba(79, 116, 255, 0.22), transparent 72%);
+  filter: blur(26px);
+  opacity: 0.7;
+  animation: lp-portrait-breathe 7s ease-in-out infinite;
+  pointer-events: none;
 }
 
 .lp-portrait__frame {
   position: relative;
+  z-index: 1;
   overflow: hidden;
   width: 100%;
   aspect-ratio: 4 / 5;
@@ -2982,6 +3035,13 @@ main {
   border-radius: 16px;
   background: var(--fo-panel);
   box-shadow: 0 34px 70px -34px rgba(0, 0, 0, 0.75);
+  /* Pointer-parallax tilt (JS sets --rx / --ry). */
+  --rx: 0deg;
+  --ry: 0deg;
+  transform: rotateX(var(--rx)) rotateY(var(--ry));
+  transform-style: preserve-3d;
+  transition: transform 220ms ease;
+  will-change: transform;
 }
 
 .lp-portrait__img {
@@ -3034,6 +3094,61 @@ main {
   color: var(--fo-muted);
   font-family: var(--font-mono);
   font-size: 0.76rem;
+}
+
+/* Portrait motion — gentle float, breathing halo, live-dot pulse. */
+@keyframes lp-portrait-float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-9px);
+  }
+}
+
+@keyframes lp-portrait-breathe {
+  0%,
+  100% {
+    opacity: 0.6;
+    transform: scale(0.97);
+  }
+  50% {
+    opacity: 0.92;
+    transform: scale(1.04);
+  }
+}
+
+@keyframes lp-portrait-dot {
+  0%,
+  100% {
+    box-shadow: 0 0 0 4px var(--fo-panel), 0 0 0 4px rgba(63, 224, 208, 0.5);
+  }
+  50% {
+    box-shadow: 0 0 0 4px var(--fo-panel), 0 0 0 10px rgba(63, 224, 208, 0);
+  }
+}
+
+.lp-portrait__dot {
+  z-index: 2;
+  animation: lp-portrait-dot 2.6s ease-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lp-portrait__stage {
+    animation: none;
+  }
+  .lp-portrait__aura {
+    animation: none;
+    opacity: 0.6;
+  }
+  .lp-portrait__frame {
+    transform: none;
+    transition: none;
+  }
+  .lp-portrait__dot {
+    animation: none;
+  }
 }
 
 /* ── Highlights strip ── */
@@ -3349,4 +3464,310 @@ main {
   color: var(--fo-muted);
   font-size: 0.94rem;
   line-height: 1.55;
+}
+
+/* ── /work/fde dedicated page ── */
+.lp-fde-hero {
+  padding: clamp(2.6rem, 6vw, 4.4rem) 0 clamp(1.4rem, 3vw, 2.2rem);
+  border-bottom: 1px solid var(--fo-line);
+  background:
+    radial-gradient(120% 90% at 15% 0%, var(--fo-signal-soft), transparent 60%);
+}
+
+.lp-fde-hero__chip {
+  display: inline-block;
+  margin: 0 0 1.1rem;
+  padding: 0.3rem 0.7rem;
+  border: 1px solid var(--fo-line-strong);
+  border-radius: 999px;
+  background: var(--fo-signal-soft);
+  color: var(--fo-text);
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.01em;
+}
+
+.lp-fde-hero__title {
+  margin: 0 0 0.9rem;
+  max-width: 20ch;
+  font-size: clamp(2.1rem, 5.5vw, 3.4rem);
+  line-height: 1.04;
+  letter-spacing: -0.02em;
+  background: var(--ai-gradient);
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+}
+
+.lp-fde-hero__lede {
+  margin: 0 0 1.6rem;
+  max-width: 62ch;
+  color: var(--fo-muted);
+  font-size: clamp(1rem, 1.6vw, 1.14rem);
+  line-height: 1.6;
+}
+
+.lp-fde-close {
+  border-top: 1px solid var(--fo-line);
+  background: var(--fo-surface);
+}
+
+.lp-fde-close__avail {
+  margin: 1.2rem 0 0;
+  color: var(--fo-muted);
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+}
+
+/* ── Concierge chat widget ── */
+.cw {
+  position: fixed;
+  right: clamp(1rem, 3vw, 1.6rem);
+  bottom: clamp(1rem, 3vw, 1.6rem);
+  z-index: 60;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 0.75rem;
+}
+
+.cw__launcher {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.7rem 1.1rem;
+  border: 1px solid var(--fo-line-strong);
+  border-radius: 999px;
+  background: var(--ai-gradient);
+  color: #ffffff;
+  font-weight: 650;
+  font-size: 0.9rem;
+  cursor: pointer;
+  box-shadow: 0 16px 34px -16px rgba(58, 70, 216, 0.55);
+  transition: transform 160ms ease, box-shadow 160ms ease;
+}
+
+.cw__launcher:hover {
+  transform: translateY(-2px);
+}
+
+.cw__launcher-dot {
+  width: 0.55rem;
+  height: 0.55rem;
+  border-radius: 50%;
+  background: #ffffff;
+  opacity: 0.9;
+}
+
+.cw__panel {
+  display: flex;
+  flex-direction: column;
+  width: min(92vw, 23rem);
+  height: min(70vh, 32rem);
+  border: 1px solid var(--fo-line-strong);
+  border-radius: 18px;
+  background: var(--fo-panel);
+  box-shadow: 0 40px 80px -30px rgba(0, 0, 0, 0.85);
+  overflow: hidden;
+}
+
+.cw__head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding: 0.95rem 1.1rem;
+  border-bottom: 1px solid var(--fo-line);
+  background: var(--fo-panel-2);
+}
+
+.cw__title {
+  margin: 0;
+  font-weight: 650;
+  font-size: 0.95rem;
+  color: var(--fo-text);
+}
+
+.cw__subtitle {
+  margin: 0.15rem 0 0;
+  font-size: 0.74rem;
+  color: var(--fo-muted);
+}
+
+.cw__close {
+  border: none;
+  background: transparent;
+  color: var(--fo-muted);
+  font-size: 1rem;
+  line-height: 1;
+  cursor: pointer;
+  padding: 0.2rem;
+}
+
+.cw__close:hover {
+  color: var(--fo-text);
+}
+
+.cw__scroll {
+  flex: 1;
+  overflow-y: auto;
+  padding: 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.7rem;
+}
+
+.cw__msg {
+  max-width: 85%;
+  padding: 0.6rem 0.8rem;
+  border-radius: 14px;
+  font-size: 0.88rem;
+  line-height: 1.5;
+}
+
+.cw__msg p {
+  margin: 0;
+}
+
+.cw__msg--bot {
+  align-self: flex-start;
+  background: var(--fo-panel-2);
+  color: var(--fo-text);
+  border: 1px solid var(--fo-line);
+}
+
+.cw__msg--user {
+  align-self: flex-end;
+  background: var(--fo-signal-soft);
+  color: var(--fo-text);
+}
+
+.cw__links {
+  list-style: none;
+  margin: 0.55rem 0 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+}
+
+.cw__links a {
+  color: var(--fo-signal);
+  font-weight: 600;
+  font-size: 0.84rem;
+  text-decoration: none;
+}
+
+.cw__links a:hover {
+  text-decoration: underline;
+}
+
+.cw__suggestions {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.cw__suggestions button {
+  padding: 0.4rem 0.7rem;
+  border: 1px solid var(--fo-line-strong);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--fo-text);
+  font-size: 0.8rem;
+  cursor: pointer;
+}
+
+.cw__suggestions button:hover {
+  background: var(--fo-signal-soft);
+}
+
+.cw__form {
+  display: flex;
+  gap: 0.5rem;
+  padding: 0.75rem;
+  border-top: 1px solid var(--fo-line);
+}
+
+.cw__input {
+  flex: 1;
+  padding: 0.55rem 0.75rem;
+  border: 1px solid var(--fo-line-strong);
+  border-radius: 10px;
+  background: var(--fo-panel-2);
+  color: var(--fo-text);
+  font-size: 0.88rem;
+}
+
+.cw__input:focus-visible {
+  outline: 2px solid var(--fo-signal);
+  outline-offset: 1px;
+}
+
+.cw__send {
+  padding: 0.55rem 0.9rem;
+  border: none;
+  border-radius: 10px;
+  background: var(--ai-gradient);
+  color: #ffffff;
+  font-weight: 650;
+  font-size: 0.85rem;
+  cursor: pointer;
+}
+
+.cw__send:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.cw__disclaimer {
+  margin: 0;
+  padding: 0 0.9rem 0.7rem;
+  font-size: 0.68rem;
+  color: var(--fo-muted);
+  font-family: var(--font-mono);
+}
+
+.cw__dots {
+  display: inline-flex;
+  gap: 0.25rem;
+}
+
+.cw__dots i {
+  width: 0.4rem;
+  height: 0.4rem;
+  border-radius: 50%;
+  background: var(--fo-muted);
+  animation: cw-blink 1.2s infinite ease-in-out both;
+}
+
+.cw__dots i:nth-child(2) {
+  animation-delay: 0.2s;
+}
+
+.cw__dots i:nth-child(3) {
+  animation-delay: 0.4s;
+}
+
+@keyframes cw-blink {
+  0%,
+  80%,
+  100% {
+    opacity: 0.25;
+  }
+  40% {
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cw__launcher {
+    transition: none;
+  }
+  .cw__dots i {
+    animation: none;
+  }
 }

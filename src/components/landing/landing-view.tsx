@@ -95,20 +95,6 @@ export function LandingView({locale, posts = []}: LandingViewProps) {
         </div>
       </section>
 
-      {/* ───────────────────────── Highlights ───────────────────────── */}
-      <section className="lp-highlights" aria-label="At a glance">
-        <div className="lp-highlights__inner">
-          <dl className="lp-highlights__grid">
-            {c.highlights.items.map((item) => (
-              <div key={item.label} className="lp-highlight">
-                <dt>{item.label}</dt>
-                <dd>{item.value}</dd>
-              </div>
-            ))}
-          </dl>
-        </div>
-      </section>
-
       {/* ───────────────────────── What I do ───────────────────────── */}
       <section className="lp-section lp-do" id="do" aria-labelledby="lp-do-title">
         <div className="lp-section__inner">
@@ -132,36 +118,6 @@ export function LandingView({locale, posts = []}: LandingViewProps) {
                   ))}
                 </ul>
               </article>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* ───────────────────────── Skills ───────────────────────── */}
-      <section
-        className="lp-section lp-skills"
-        id="skills"
-        aria-labelledby="lp-skills-title"
-      >
-        <div className="lp-section__inner">
-          <header className="lp-section__head">
-            <p className="lp-eyebrow">{c.skills.eyebrow}</p>
-            <h2 id="lp-skills-title" className="lp-section__title">
-              {c.skills.heading}
-            </h2>
-            <p className="lp-section__intro">{c.skills.intro}</p>
-          </header>
-
-          <div className="lp-skills__grid">
-            {c.skills.groups.map((group) => (
-              <div key={group.title} className="lp-skills__group">
-                <h3 className="lp-skills__group-title">{group.title}</h3>
-                <ul className="lp-tags lp-tags--quiet">
-                  {group.items.map((item) => (
-                    <li key={item}>{item}</li>
-                  ))}
-                </ul>
-              </div>
             ))}
           </div>
         </div>

@@ -221,7 +221,7 @@ const en: LandingContent = {
     subhead:
       "Lead engineer at Zalo (VNG). I turn messy, real-world problems into AI products people actually use — and the teams that ship them. Engineering, product, and business, in one person.",
     primaryCta: {label: "Get in touch", href: "#contact"},
-    secondaryCta: {label: "See my work", href: "/work"},
+    secondaryCta: {label: "See my FDE work", href: "/work/fde"},
     portraitAlt: "Portrait of Vincent Luu",
     portraitCaption: "Ho Chi Minh City, Vietnam",
     console: {
@@ -634,7 +634,7 @@ const vi: LandingContent = {
     subhead:
       "Lead engineer tại Zalo (VNG). Tôi biến những bài toán thực tế rối rắm thành sản phẩm AI có người thật sự dùng — và cả đội ngũ đưa nó ra thị trường. Kỹ thuật, sản phẩm, và kinh doanh, trong cùng một người.",
     primaryCta: {label: "Liên hệ", href: "#contact"},
-    secondaryCta: {label: "Xem dự án", href: "/work"},
+    secondaryCta: {label: "Xem dự án FDE", href: "/work/fde"},
     portraitAlt: "Chân dung Vincent Luu",
     portraitCaption: "TP. Hồ Chí Minh, Việt Nam",
     console: {

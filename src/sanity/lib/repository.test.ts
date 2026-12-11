@@ -7,13 +7,38 @@ import {
   HOME_QUERY,
   POST_DETAIL_QUERY,
   POSTS_QUERY,
+  PROJECTS_QUERY,
   RESUME_QUERY,
   SEARCH_QUERY,
   SETTINGS_QUERY,
   TRANSLATED_ROUTE_QUERY
 } from "@/sanity/lib/queries";
 import {createSanityContentRepository} from "@/sanity/lib/repository";
-import type {RawPost} from "@/sanity/lib/raw-types";
+import type {RawPost, RawProject} from "@/sanity/lib/raw-types";
+
+const baseProject: RawProject = {
+  _id: "project-en-good",
+  language: "en",
+  translationGroup: "group-good",
+  slug: "good-project",
+  title: "A complete project",
+  summary: "A project with every required field present.",
+  topics: ["leadership"],
+  context: "The customer workflow that hurt.",
+  role: "Lead engineer.",
+  decisions: ["Scoped the narrow system first."],
+  constraints: ["No budget for new infrastructure."],
+  outcome: "It shipped and stuck.",
+  metrics: [],
+  reflection: "What I would do differently.",
+  handoff: "Owned by the customer's team now.",
+  featured: false,
+  isDemo: false,
+  seo: {
+    title: "A complete project — Vincent Luu",
+    description: "A project with every required field present."
+  }
+};
 
 const basePost: RawPost = {
   _id: "post-vi-independent",
@@ -58,6 +83,32 @@ function runnerReturning(
 }
 
 describe("createSanityContentRepository", () => {
+  it("skips an unmappable project instead of failing the whole list", async () => {
+    const warn = vi.spyOn(console, "warn").mockImplementation(() => {});
+    // Stale demo content missing newly-required case-study fields — exactly
+    // the kind of record that must not break the sitemap / work-index build.
+    const staleDemo = {
+      ...baseProject,
+      _id: "demo-project-en-decision-journal",
+      translationGroup: "group-demo",
+      slug: "decision-journal",
+      constraints: [],
+      handoff: ""
+    };
+    const runQuery = runnerReturning((query) =>
+      query === PROJECTS_QUERY ? [baseProject, staleDemo] : null
+    );
+    const repository = createSanityContentRepository(runQuery);
+
+    const projects = await repository.listProjects("en");
+
+    expect(projects.map((project) => project.slug)).toEqual(["good-project"]);
+    expect(warn).toHaveBeenCalledWith(
+      expect.stringContaining("demo-project-en-decision-journal")
+    );
+    warn.mockRestore();
+  });
+
   it("fails closed instead of leaking or hiding a mixed-locale list", async () => {
     const english = {
       ...basePost,
