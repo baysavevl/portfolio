@@ -9,14 +9,14 @@
 @import "tailwindcss";
 
 :root {
-  color-scheme: dark;
-  /* Editorial sub-pages now share the Field Ops dark base (see --fo-* below). */
-  --chalk: #0a0e22;
-  --ink: #eef3f8;
-  --field-blue: #6e9bff;
-  --quiet-sage: #182446;
-  --graphite: #2c3a63;
-  --muted-ink: #8a97b4;
+  color-scheme: light;
+  /* Editorial sub-pages share the light paper base (see --fo-* below). */
+  --chalk: #f4f6fb; /* paper page ground */
+  --ink: #171b2e; /* deep indigo-ink text */
+  --field-blue: #3a46d8; /* indigo accent */
+  --quiet-sage: #eef1f8; /* soft raised surface */
+  --graphite: #e2e6f1; /* light divider surface */
+  --muted-ink: #646c88; /* meta / secondary */
   --font-interface: "Be Vietnam Pro", sans-serif;
   --font-reading: "Literata Variable", serif;
   --font-mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", monospace;
@@ -24,33 +24,33 @@
   --reading-max: 70ch;
   --page-gutter: clamp(1.25rem, 4vw, 4rem);
   --section-space: clamp(4.5rem, 10vw, 9rem);
-  --hairline: rgba(236, 241, 246, 0.14);
+  --hairline: rgba(23, 27, 46, 0.12);
 
-  /* ── AI-native dark tokens (lifted indigo base + iridescent accents) ── */
-  --fo-base: #0a0e22; /* deep indigo-navy page base */
-  --fo-surface: #10152f; /* raised section */
-  --fo-panel: #151c37; /* console / card panel */
-  --fo-panel-2: #1c2547; /* nested panel */
-  --fo-line: rgba(224, 232, 255, 0.12); /* hairline on dark */
-  --fo-line-strong: rgba(224, 232, 255, 0.2);
-  --fo-text: #f1f5fb; /* primary text */
-  --fo-dim: #b7c3d8; /* body text */
-  --fo-muted: #8a97b4; /* labels / meta */
-  --fo-signal: #6e9bff; /* brightened azure — primary accent */
-  --fo-signal-soft: rgba(110, 155, 255, 0.16);
-  --fo-live: #ffc24d; /* amber — live / operational */
-  --fo-ok: #57e3b2; /* mint — verified / safe */
-  --fo-warn: #ff9f5a; /* soft orange — transferable */
+  /* ── Light "Paper + indigo" tokens ── */
+  --fo-base: #f4f6fb; /* paper page base */
+  --fo-surface: #eef1f8; /* raised section */
+  --fo-panel: #ffffff; /* card / panel */
+  --fo-panel-2: #f1f3fa; /* nested panel */
+  --fo-line: rgba(23, 27, 46, 0.1); /* hairline on paper */
+  --fo-line-strong: rgba(23, 27, 46, 0.16);
+  --fo-text: #171b2e; /* primary text */
+  --fo-dim: #3c435c; /* body text */
+  --fo-muted: #646c88; /* labels / meta */
+  --fo-signal: #3a46d8; /* indigo — primary accent */
+  --fo-signal-soft: rgba(58, 70, 216, 0.1);
+  --fo-live: #c7821f; /* amber — live / operational */
+  --fo-ok: #1f9d72; /* green — verified / safe */
+  --fo-warn: #cf6f33; /* orange — transferable */
 
-  /* Iridescent AI accent: violet → blue → cyan. Used on the signature,
-     primary CTAs, big numbers, icon borders and ambient aurora glows. */
-  --ai-violet: #9a8bff;
-  --ai-blue: #5f93ff;
-  --ai-cyan: #3fe0d0;
+  /* Restrained indigo accent gradient (indigo → blue). Used on the signature,
+     primary CTAs and a few deliberate highlights — not as decoration. */
+  --ai-violet: #5b4be6;
+  --ai-blue: #3a46d8;
+  --ai-cyan: #4f74ff;
   --ai-gradient: linear-gradient(
     110deg,
     var(--ai-violet) 0%,
-    var(--ai-blue) 48%,
+    var(--ai-blue) 50%,
     var(--ai-cyan) 100%
   );
 }
@@ -80,22 +80,12 @@ body {
   min-width: 20rem;
   min-height: 100vh;
   margin: 0;
-  /* Ambient AI aurora: soft violet / cyan / blue washes over the indigo base. */
+  /* One faint indigo glow over the paper ground — a whisper, not a wash. */
   background:
     radial-gradient(
-      1100px 720px at 8% -6%,
-      rgba(154, 139, 255, 0.2),
-      transparent 60%
-    ),
-    radial-gradient(
-      1000px 820px at 102% 4%,
-      rgba(63, 224, 208, 0.13),
-      transparent 55%
-    ),
-    radial-gradient(
-      1000px 900px at 50% 118%,
-      rgba(95, 147, 255, 0.14),
-      transparent 60%
+      900px 620px at 12% -10%,
+      rgba(58, 70, 216, 0.06),
+      transparent 62%
     ),
     var(--chalk);
   background-attachment: fixed;
@@ -2129,8 +2119,8 @@ main {
 .lp-btn--primary {
   background-color: var(--fo-signal);
   background-image: var(--ai-gradient);
-  color: #080c1c;
-  box-shadow: 0 10px 30px -14px rgba(110, 139, 255, 0.85);
+  color: #ffffff;
+  box-shadow: 0 10px 30px -14px rgba(58, 70, 216, 0.5);
 }
 
 .lp-btn--primary:hover {
@@ -3008,7 +2998,7 @@ main {
   justify-items: center;
   gap: 0.85rem;
   width: 100%;
-  max-width: 22rem;
+  max-width: 14rem;
   margin: 0;
 }
 
@@ -3027,11 +3017,10 @@ main {
   z-index: 0;
   border-radius: 24px;
   background:
-    radial-gradient(60% 55% at 30% 25%, rgba(154, 139, 255, 0.55), transparent 70%),
-    radial-gradient(55% 55% at 78% 72%, rgba(63, 224, 208, 0.42), transparent 72%),
-    radial-gradient(60% 60% at 60% 40%, rgba(95, 147, 255, 0.4), transparent 75%);
+    radial-gradient(60% 55% at 32% 26%, rgba(91, 75, 230, 0.26), transparent 70%),
+    radial-gradient(55% 55% at 76% 74%, rgba(79, 116, 255, 0.22), transparent 72%);
   filter: blur(26px);
-  opacity: 0.75;
+  opacity: 0.7;
   animation: lp-portrait-breathe 7s ease-in-out infinite;
   pointer-events: none;
 }
@@ -3550,11 +3539,11 @@ main {
   border: 1px solid var(--fo-line-strong);
   border-radius: 999px;
   background: var(--ai-gradient);
-  color: #0a0e22;
+  color: #ffffff;
   font-weight: 650;
   font-size: 0.9rem;
   cursor: pointer;
-  box-shadow: 0 16px 34px -16px rgba(95, 147, 255, 0.8);
+  box-shadow: 0 16px 34px -16px rgba(58, 70, 216, 0.55);
   transition: transform 160ms ease, box-shadow 160ms ease;
 }
 
@@ -3566,8 +3555,8 @@ main {
   width: 0.55rem;
   height: 0.55rem;
   border-radius: 50%;
-  background: #0a0e22;
-  opacity: 0.85;
+  background: #ffffff;
+  opacity: 0.9;
 }
 
 .cw__panel {
@@ -3708,7 +3697,7 @@ main {
   padding: 0.55rem 0.75rem;
   border: 1px solid var(--fo-line-strong);
   border-radius: 10px;
-  background: var(--fo-bg, #0a0e22);
+  background: var(--fo-panel-2);
   color: var(--fo-text);
   font-size: 0.88rem;
 }
@@ -3723,7 +3712,7 @@ main {
   border: none;
   border-radius: 10px;
   background: var(--ai-gradient);
-  color: #0a0e22;
+  color: #ffffff;
   font-weight: 650;
   font-size: 0.85rem;
   cursor: pointer;
