@@ -3012,8 +3012,33 @@ main {
   margin: 0;
 }
 
+/* Positioned, 3D stage: holds the halo + frame and does the idle float. */
+.lp-portrait__stage {
+  position: relative;
+  width: 100%;
+  perspective: 1100px;
+  animation: lp-portrait-float 9s ease-in-out infinite;
+}
+
+/* Breathing aurora halo behind the frame, built from the brand gradient. */
+.lp-portrait__aura {
+  position: absolute;
+  inset: -12%;
+  z-index: 0;
+  border-radius: 24px;
+  background:
+    radial-gradient(60% 55% at 30% 25%, rgba(154, 139, 255, 0.55), transparent 70%),
+    radial-gradient(55% 55% at 78% 72%, rgba(63, 224, 208, 0.42), transparent 72%),
+    radial-gradient(60% 60% at 60% 40%, rgba(95, 147, 255, 0.4), transparent 75%);
+  filter: blur(26px);
+  opacity: 0.75;
+  animation: lp-portrait-breathe 7s ease-in-out infinite;
+  pointer-events: none;
+}
+
 .lp-portrait__frame {
   position: relative;
+  z-index: 1;
   overflow: hidden;
   width: 100%;
   aspect-ratio: 4 / 5;
@@ -3021,6 +3046,13 @@ main {
   border-radius: 16px;
   background: var(--fo-panel);
   box-shadow: 0 34px 70px -34px rgba(0, 0, 0, 0.75);
+  /* Pointer-parallax tilt (JS sets --rx / --ry). */
+  --rx: 0deg;
+  --ry: 0deg;
+  transform: rotateX(var(--rx)) rotateY(var(--ry));
+  transform-style: preserve-3d;
+  transition: transform 220ms ease;
+  will-change: transform;
 }
 
 .lp-portrait__img {
@@ -3073,6 +3105,61 @@ main {
   color: var(--fo-muted);
   font-family: var(--font-mono);
   font-size: 0.76rem;
+}
+
+/* Portrait motion — gentle float, breathing halo, live-dot pulse. */
+@keyframes lp-portrait-float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-9px);
+  }
+}
+
+@keyframes lp-portrait-breathe {
+  0%,
+  100% {
+    opacity: 0.6;
+    transform: scale(0.97);
+  }
+  50% {
+    opacity: 0.92;
+    transform: scale(1.04);
+  }
+}
+
+@keyframes lp-portrait-dot {
+  0%,
+  100% {
+    box-shadow: 0 0 0 4px var(--fo-panel), 0 0 0 4px rgba(63, 224, 208, 0.5);
+  }
+  50% {
+    box-shadow: 0 0 0 4px var(--fo-panel), 0 0 0 10px rgba(63, 224, 208, 0);
+  }
+}
+
+.lp-portrait__dot {
+  z-index: 2;
+  animation: lp-portrait-dot 2.6s ease-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lp-portrait__stage {
+    animation: none;
+  }
+  .lp-portrait__aura {
+    animation: none;
+    opacity: 0.6;
+  }
+  .lp-portrait__frame {
+    transform: none;
+    transition: none;
+  }
+  .lp-portrait__dot {
+    animation: none;
+  }
 }
 
 /* ── Highlights strip ── */
@@ -3388,4 +3475,310 @@ main {
   color: var(--fo-muted);
   font-size: 0.94rem;
   line-height: 1.55;
+}
+
+/* ── /work/fde dedicated page ── */
+.lp-fde-hero {
+  padding: clamp(2.6rem, 6vw, 4.4rem) 0 clamp(1.4rem, 3vw, 2.2rem);
+  border-bottom: 1px solid var(--fo-line);
+  background:
+    radial-gradient(120% 90% at 15% 0%, var(--fo-signal-soft), transparent 60%);
+}
+
+.lp-fde-hero__chip {
+  display: inline-block;
+  margin: 0 0 1.1rem;
+  padding: 0.3rem 0.7rem;
+  border: 1px solid var(--fo-line-strong);
+  border-radius: 999px;
+  background: var(--fo-signal-soft);
+  color: var(--fo-text);
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.01em;
+}
+
+.lp-fde-hero__title {
+  margin: 0 0 0.9rem;
+  max-width: 20ch;
+  font-size: clamp(2.1rem, 5.5vw, 3.4rem);
+  line-height: 1.04;
+  letter-spacing: -0.02em;
+  background: var(--ai-gradient);
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+}
+
+.lp-fde-hero__lede {
+  margin: 0 0 1.6rem;
+  max-width: 62ch;
+  color: var(--fo-muted);
+  font-size: clamp(1rem, 1.6vw, 1.14rem);
+  line-height: 1.6;
+}
+
+.lp-fde-close {
+  border-top: 1px solid var(--fo-line);
+  background: var(--fo-surface);
+}
+
+.lp-fde-close__avail {
+  margin: 1.2rem 0 0;
+  color: var(--fo-muted);
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+}
+
+/* ── Concierge chat widget ── */
+.cw {
+  position: fixed;
+  right: clamp(1rem, 3vw, 1.6rem);
+  bottom: clamp(1rem, 3vw, 1.6rem);
+  z-index: 60;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 0.75rem;
+}
+
+.cw__launcher {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.7rem 1.1rem;
+  border: 1px solid var(--fo-line-strong);
+  border-radius: 999px;
+  background: var(--ai-gradient);
+  color: #0a0e22;
+  font-weight: 650;
+  font-size: 0.9rem;
+  cursor: pointer;
+  box-shadow: 0 16px 34px -16px rgba(95, 147, 255, 0.8);
+  transition: transform 160ms ease, box-shadow 160ms ease;
+}
+
+.cw__launcher:hover {
+  transform: translateY(-2px);
+}
+
+.cw__launcher-dot {
+  width: 0.55rem;
+  height: 0.55rem;
+  border-radius: 50%;
+  background: #0a0e22;
+  opacity: 0.85;
+}
+
+.cw__panel {
+  display: flex;
+  flex-direction: column;
+  width: min(92vw, 23rem);
+  height: min(70vh, 32rem);
+  border: 1px solid var(--fo-line-strong);
+  border-radius: 18px;
+  background: var(--fo-panel);
+  box-shadow: 0 40px 80px -30px rgba(0, 0, 0, 0.85);
+  overflow: hidden;
+}
+
+.cw__head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding: 0.95rem 1.1rem;
+  border-bottom: 1px solid var(--fo-line);
+  background: var(--fo-panel-2);
+}
+
+.cw__title {
+  margin: 0;
+  font-weight: 650;
+  font-size: 0.95rem;
+  color: var(--fo-text);
+}
+
+.cw__subtitle {
+  margin: 0.15rem 0 0;
+  font-size: 0.74rem;
+  color: var(--fo-muted);
+}
+
+.cw__close {
+  border: none;
+  background: transparent;
+  color: var(--fo-muted);
+  font-size: 1rem;
+  line-height: 1;
+  cursor: pointer;
+  padding: 0.2rem;
+}
+
+.cw__close:hover {
+  color: var(--fo-text);
+}
+
+.cw__scroll {
+  flex: 1;
+  overflow-y: auto;
+  padding: 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.7rem;
+}
+
+.cw__msg {
+  max-width: 85%;
+  padding: 0.6rem 0.8rem;
+  border-radius: 14px;
+  font-size: 0.88rem;
+  line-height: 1.5;
+}
+
+.cw__msg p {
+  margin: 0;
+}
+
+.cw__msg--bot {
+  align-self: flex-start;
+  background: var(--fo-panel-2);
+  color: var(--fo-text);
+  border: 1px solid var(--fo-line);
+}
+
+.cw__msg--user {
+  align-self: flex-end;
+  background: var(--fo-signal-soft);
+  color: var(--fo-text);
+}
+
+.cw__links {
+  list-style: none;
+  margin: 0.55rem 0 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+}
+
+.cw__links a {
+  color: var(--fo-signal);
+  font-weight: 600;
+  font-size: 0.84rem;
+  text-decoration: none;
+}
+
+.cw__links a:hover {
+  text-decoration: underline;
+}
+
+.cw__suggestions {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.cw__suggestions button {
+  padding: 0.4rem 0.7rem;
+  border: 1px solid var(--fo-line-strong);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--fo-text);
+  font-size: 0.8rem;
+  cursor: pointer;
+}
+
+.cw__suggestions button:hover {
+  background: var(--fo-signal-soft);
+}
+
+.cw__form {
+  display: flex;
+  gap: 0.5rem;
+  padding: 0.75rem;
+  border-top: 1px solid var(--fo-line);
+}
+
+.cw__input {
+  flex: 1;
+  padding: 0.55rem 0.75rem;
+  border: 1px solid var(--fo-line-strong);
+  border-radius: 10px;
+  background: var(--fo-bg, #0a0e22);
+  color: var(--fo-text);
+  font-size: 0.88rem;
+}
+
+.cw__input:focus-visible {
+  outline: 2px solid var(--fo-signal);
+  outline-offset: 1px;
+}
+
+.cw__send {
+  padding: 0.55rem 0.9rem;
+  border: none;
+  border-radius: 10px;
+  background: var(--ai-gradient);
+  color: #0a0e22;
+  font-weight: 650;
+  font-size: 0.85rem;
+  cursor: pointer;
+}
+
+.cw__send:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.cw__disclaimer {
+  margin: 0;
+  padding: 0 0.9rem 0.7rem;
+  font-size: 0.68rem;
+  color: var(--fo-muted);
+  font-family: var(--font-mono);
+}
+
+.cw__dots {
+  display: inline-flex;
+  gap: 0.25rem;
+}
+
+.cw__dots i {
+  width: 0.4rem;
+  height: 0.4rem;
+  border-radius: 50%;
+  background: var(--fo-muted);
+  animation: cw-blink 1.2s infinite ease-in-out both;
+}
+
+.cw__dots i:nth-child(2) {
+  animation-delay: 0.2s;
+}
+
+.cw__dots i:nth-child(3) {
+  animation-delay: 0.4s;
+}
+
+@keyframes cw-blink {
+  0%,
+  80%,
+  100% {
+    opacity: 0.25;
+  }
+  40% {
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cw__launcher {
+    transition: none;
+  }
+  .cw__dots i {
+    animation: none;
+  }
 }
